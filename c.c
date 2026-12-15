@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 //заполнение массива
-double* full_elements(double* first_ar, int n);
+double* fill_ar(double* first_ar, int n);
 //удвоение элементов
 double* udv_elem(double* first_ar, int n);
 //печать массива
@@ -38,7 +38,7 @@ int main() {
         return 1;
     }
 
-    if (full_elements(first_ar, n) == NULL) {
+    if (fill_ar(first_ar, n) == NULL) {
         printf("Ошибка ввода\n");
         free(first_ar);
         return 1;
@@ -71,7 +71,7 @@ int main() {
     return 0;
 }
 
-double* full_elements(double* first_ar, int n)
+double* fill_ar(double* first_ar, int n)
 {
     int i;
 
