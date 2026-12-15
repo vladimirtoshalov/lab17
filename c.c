@@ -4,168 +4,159 @@
 #include <stdlib.h>
 
 //заполнение массива с клавиатуры
-double* full_elements(double* array, int size);
+double* full_elements(double* a, int n);
 //новый массив: удвоить каждый элемент
-double* calc_elements(double* array, int size);
+double* calc_elements(double* a, int n);
 //печать массива
-int put_elements(double* array, int size);
+int put_elements(double* a, int n);
 //сумма модулей после первого отрицательного
-double sum_after_negative(double* array, int size);
+double mods(double* a, int n);
 //элементы меньше среднего заменить на среднее плюс сам элемент
-int replace_below_average(double* array, int size);
+int srp(double* a, int n);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF8");
 
     //исходный массив
-    double* array;
+    double* a;
     //новый массив
-    double* new_array;
+    double* b;
     //количество элементов
-    int size;
+    int n;
     //сумма модулей
-    double sum;
+    double r;
 
-    //ввод размера массива
     printf("Введите количество элементов n\n");
-    if (scanf("%d", &size) != 1 || size < 1) {
+    if (scanf("%d", &n) != 1 || n < 1) {
         printf("Ошибка ввода\n");
         return 1;
     }
 
-    //выделение памяти
-    array = (double*)malloc(size * sizeof(double));
-    if (array == NULL) {
+    a = (double*)malloc(n * sizeof(double));
+    if (a == NULL) {
         printf("Ошибка памяти\n");
         return 1;
     }
 
-    //заполнение массива
-    if (full_elements(array, size) == NULL) {
+    if (full_elements(a, n) == NULL) {
         printf("Ошибка ввода\n");
-        free(array);
+        free(a);
         return 1;
     }
 
-    //вывод исходного массива
     printf("Исходный массив:\n");
-    put_elements(array, size);
+    put_elements(a, n);
 
-    //создание нового массива
-    new_array = calc_elements(array, size);
-    if (new_array == NULL) {
+    b = calc_elements(a, n);
+    if (b == NULL) {
         printf("Ошибка памяти\n");
-        free(array);
+        free(a);
         return 1;
     }
 
-    //вывод нового массива
     printf("Новый массив:\n");
-    put_elements(new_array, size);
+    put_elements(b, n);
 
-    //функция из ДЗ 13
-    sum = sum_after_negative(array, size);
-    if (sum == -1) printf("Отрицательных нет\n");
-    else printf("Сумма модулей: %.2lf\n", sum);
+    r = mods(a, n);
+    if (r == -1) printf("Отрицательных нет\n");
+    else printf("Сумма модулей: %.2lf\n", r);
 
-    //функция из ДЗ 14
-    replace_below_average(array, size);
+    srp(a, n);
     printf("После замены:\n");
-    put_elements(array, size);
+    put_elements(a, n);
 
-    //освобождение памяти
-    free(array);
-    free(new_array);
+    free(a);
+    free(b);
 
     return 0;
 }
 
 //заполнение массива
-double* full_elements(double* array, int size)
+double* full_elements(double* a, int n)
 {
     //счётчик
     int i;
 
-    for (i = 0; i < size; i++) {
-        printf("array[%d] = ", i);
-        if (scanf("%lf", &array[i]) != 1) return NULL;
+    for (i = 0; i < n; i++) {
+        printf("a[%d] = ", i);
+        if (scanf("%lf", &a[i]) != 1) return NULL;
     }
 
-    return array;
+    return a;
 }
 
 //новый массив: удвоить каждый элемент
-double* calc_elements(double* array, int size)
+double* calc_elements(double* a, int n)
 {
     //новый массив
-    double* new_array;
+    double* b;
     //счётчик
     int i;
 
-    new_array = (double*)malloc(size * sizeof(double));
-    if (new_array == NULL) return NULL;
+    b = (double*)malloc(n * sizeof(double));
+    if (b == NULL) return NULL;
 
-    for (i = 0; i < size; i++) new_array[i] = array[i] * 2;
+    for (i = 0; i < n; i++) b[i] = a[i] * 2;
 
-    return new_array;
+    return b;
 }
 
 //печать массива
-int put_elements(double* array, int size)
+int put_elements(double* a, int n)
 {
     //счётчик
     int i;
 
-    for (i = 0; i < size; i++) printf("array[%d] = %.2lf\n", i, array[i]);
+    for (i = 0; i < n; i++) printf("a[%d] = %.2lf\n", i, a[i]);
 
-    return size;
+    return n;
 }
 
 //сумма модулей после первого отрицательного
-double sum_after_negative(double* array, int size)
+double mods(double* a, int n)
 {
     //счётчик
     int i;
     //индекс первого отрицательного
-    int negative_index = -1;
+    int k = -1;
     //сумма модулей
-    double sum = 0;
+    double s = 0;
 
-    for (i = 0; i < size; i++) {
-        if (array[i] < 0) {
-            negative_index = i;
+    for (i = 0; i < n; i++) {
+        if (a[i] < 0) {
+            k = i;
             break;
         }
     }
 
-    if (negative_index == -1) return -1;
+    if (k == -1) return -1;
 
-    for (i = negative_index + 1; i < size; i++) {
-        if (array[i] < 0) sum = sum - array[i];
-        else sum = sum + array[i];
+    for (i = k + 1; i < n; i++) {
+        if (a[i] < 0) s = s - a[i];
+        else s = s + a[i];
     }
 
-    return sum;
+    return s;
 }
 
 //элементы меньше среднего заменить на среднее плюс сам элемент
-int replace_below_average(double* array, int size)
+int srp(double* a, int n)
 {
     //счётчик
     int i;
     //сумма элементов
-    double sum = 0;
+    double s = 0;
     //среднее
-    double average;
+    double sr;
 
-    if (size <= 0) return -1;
+    if (n <= 0) return -1;
 
-    for (i = 0; i < size; i++) sum = sum + array[i];
+    for (i = 0; i < n; i++) s = s + a[i];
 
-    average = sum / size;
+    sr = s / n;
 
-    for (i = 0; i < size; i++)
-        if (array[i] < average) array[i] = average + array[i];
+    for (i = 0; i < n; i++)
+        if (a[i] < sr) a[i] = sr + a[i];
 
     return 0;
 }
